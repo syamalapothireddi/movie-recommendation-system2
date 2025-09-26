@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact – Movie Recommendation System</title>
+
+    <link rel="shortcut icon" href="{% static 'logo.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="{% static 'recommender/cursor.css' %}">
+    <link rel="stylesheet" href="{% static 'recommender/page.css' %}">
+
+    <style>
+        .contact-container {
+            max-width: 900px;
+            margin: 8% auto;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            color: #f0f0f0;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        .contact-container h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .contact-container p {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 999;">
+        <a href="{% url 'home' %}" 
+           style="text-decoration: none; color: #fff; background: #757572; padding: 10px 15px; border-radius: 8px; font-weight: bold;">
+           ←
+        </a>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot-outline"></div>
+    <div class="cursor-dot"></div>
+    <script src="{% static 'recommender/cursor.js' %}"></script>
+
+    <!-- Background Video -->
+    <video autoplay muted loop id="myVideo">
+        <source src="{% static 'production ID_4779866.mp4' %}" type="video/mp4">
+    </video>
+    <script>
+        document.getElementById("myVideo").playbackRate = 0.25;
+    </script>
+
+    <!-- Contact Info -->
+    <div class="contact-container">
+        <h1>Contact Me</h1>
+        <p>📞 +91 12345 67890</p>
+        <p>✉️ email@example.com</p>
+        <p>📍 Your City, Your State</p>
+    </div>
+</body>
+</html>

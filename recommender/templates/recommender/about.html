@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About – Movie Recommendation System</title>
+
+    <meta name="description" content="Detailed description of the Movie Recommendation System project.">
+
+    <!-- External CSS -->
+    <link rel="shortcut icon" href="{% static 'logo.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="{% static 'recommender/cursor.css' %}">
+    <link rel="stylesheet" href="{% static 'recommender/page.css' %}">
+    <style>
+        /* Extra styling for this page */
+        .about-container {
+            max-width: 900px;
+            margin: 8% auto;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            color: #f0f0f0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        .about-container h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .about-container h2 {
+            margin-top: 30px;
+            font-size: 1.6rem;
+            border-left: 4px solid #f8d210;
+            padding-left: 10px;
+        }
+        .about-container p {
+            margin-top: 15px;
+        }
+        .tech-list {
+            margin-top: 15px;
+            list-style: square;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Back Button -->
+<div style="position: fixed; top: 20px; left: 20px; z-index: 999;">
+    <a href="{% url 'home' %}" 
+       style="text-decoration: none; color: #fff; background: #757572; padding: 10px 15px; border-radius: 8px; font-weight: bold;">
+       ←
+    </a>
+</div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot-outline"></div>
+    <div class="cursor-dot"></div>
+    <script src="{% static 'recommender/cursor.js' %}"></script>
+
+    <!-- Background Video -->
+    <video autoplay muted loop id="myVideo">
+        <source src="{% static 'production ID_4779866.mp4' %}" type="video/mp4">
+    </video>
+    <script>
+        var vid = document.getElementById("myVideo");
+        vid.playbackRate = 0.25;
+    </script>
+
+    <!-- Main About Content -->
+    <div class="about-container">
+        <h1>About the Movie Recommendation System</h1>
+
+        <p>
+            This web application provides personalized movie suggestions by analyzing content-based similarities between films. 
+            Users simply type the name of a movie, and the system returns a list of recommended titles that share key attributes such as genre, cast, keywords, and more.
+        </p>
+
+        <h2>How It Works</h2>
+        <p>
+            The core of the system is built using <strong>Python</strong> and the <strong>Django</strong> framework. 
+            A dataset of popular movies (sourced from IMDb and other public data) is processed using <strong>Pandas</strong> and <strong>NumPy</strong> to extract meaningful features. 
+            Similarity between movies is calculated with machine learning techniques like <em>cosine similarity</em>, enabling quick and accurate recommendations.
+        </p>
+
+        <h2>Key Technologies</h2>
+        <ul class="tech-list">
+            <li><strong>Django</strong> – Web framework handling routing, templates, and server-side logic.</li>
+            <li><strong>Pandas & NumPy</strong> – Data manipulation, cleaning, and feature engineering.</li>
+            <li><strong>Scikit-learn</strong> – Vectorization and similarity algorithms for recommendations.</li>
+            <li><strong>jQuery UI</strong> – Front-end autocomplete search for a smooth user experience.</li>
+            <li><strong>HTML/CSS/JavaScript</strong> – Responsive interface with dynamic effects and animations.</li>
+        </ul>
+
+        <h2>Purpose of the Project</h2>
+        <p>
+            This project demonstrates the fundamentals of recommendation systems in an easy-to-use web application. 
+            It showcases how machine learning and web development can work together to create interactive, real-time suggestions. 
+            The system is designed as a learning tool for anyone exploring data science, content-based filtering, or full-stack development.
+        </p>
+
+        
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.3/TweenMax.min.js"></script>
+</body>
+</html>
